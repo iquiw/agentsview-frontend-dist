@@ -15,6 +15,7 @@ jobs:
   build:
     name: Build agentsview frontend
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write # Create GitHub release
     env:
@@ -34,17 +35,17 @@ jobs:
         ref: v${{ env.AGENTSVIEW_VERSION }}
         path: agentsview
 
-    - name: Setup Node
-      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+    - name: Setup Bun
+      uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       with:
-        node-version: "26.12.1"
-        package-manager-cache: false
+        bun-version: "1.4.5"
+        no-cache: true
 
     - name: Build frontend
       run: |
         cd agentsview/frontend
-        npm ci
-        npm run build
+        bun install --frozen-lockfile
+        bun run build
 
     - name: Archive
       run: |
